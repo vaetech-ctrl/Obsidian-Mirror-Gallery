@@ -54,7 +54,7 @@ footer{text-align:center;color:#999;padding:34px 18px 90px;line-height:1.7}
 <div id="lb"><img id="lbimg" alt=""><h3 id="lbt"></h3><p class="price">$15 per print · $15 per flash page</p>
 <a class="btn" id="lbsms" href="#">Text to buy this piece</a>
 <a class="btn ghost" href="#" onclick="document.getElementById('lb').style.display='none';return false">Close</a></div>
-<script src="data/flash.js"></script><script src="data/covers.js"></script>
+<script src="data/flash1.js"></script><script src="data/flash2.js"></script><script src="data/flash3.js"></script><script src="data/flash4.js"></script><script src="data/flash5.js"></script><script src="data/covers.js"></script>
 <script>
 const grid=document.getElementById('grid'),filters=document.getElementById('filters');
 const cats=['All',...new Set(FLASH.map(p=>p.c))];
@@ -77,15 +77,14 @@ COVERS.forEach(c=>{const d=document.createElement('div');d.className='card';
 // Saga clips: posters inline via clips data loaded lazily on first scroll into view
 let clipsLoaded=false;
 function loadClips(){if(clipsLoaded)return;clipsLoaded=true;
- const s=document.createElement('script');s.src='data/clips.js';
- s.onload=()=>{const box=document.getElementById('clips');box.innerHTML='';
+ let n=0;const next=()=>{n++;if(n>7){renderClips();return;}const s=document.createElement('script');s.src='data/clips'+n+'.js';s.onload=next;document.body.appendChild(s);};next();
+ function renderClips(){const box=document.getElementById('clips');box.innerHTML='';
   CLIPS.forEach(c=>{const d=document.createElement('div');
    d.innerHTML='<div class="play"><img alt="'+c.t+'"></div><p class="sub" style="font-size:13px">'+c.t+'</p>';
    d.querySelector('img').src=c.p;
    d.querySelector('.play').onclick=()=>{const v=document.createElement('video');
     v.controls=true;v.autoplay=true;v.playsInline=true;v.src=c.v;
     d.querySelector('.play').replaceWith(v);};
-   box.appendChild(d);});};
- document.body.appendChild(s);}
+   box.appendChild(d);});}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){loadClips();o.disconnect();}}).observe(document.getElementById('clips'));
 </script></body></html>
