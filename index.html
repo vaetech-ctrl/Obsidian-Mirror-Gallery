@@ -51,7 +51,7 @@ footer{text-align:center;color:#999;padding:34px 18px 90px;line-height:1.7}
 <section class="bgsec" data-bg="goldwave" data-ov=".90"><h2>Saga Vale Presents</h2><p class="sub">Saga Vale walks the wall and talks the discipline and medium behind the work. Tap a clip to play.</p><div class="clips" id="clips"></div></section>
 <div class="divider" data-bg="blackwave" data-ov=".45"></div>
 <section class="bgsec" data-bg="mirror" data-ov=".86"><h2>Obsidian Records — Mike May</h2>
-<p class="sub">Dark outlaw blues rap. Lead single: <b>Angel On My Back</b>.</p>
+<p class="sub">Dark outlaw blues rap. Lead single: <b>Angel On My Back</b>.</p><img id="angelArt" alt="Angel Heart Flames Triptych" style="width:100%;max-height:420px;object-fit:cover;border-radius:10px;display:block;margin:12px 0">
 <div class="covers" id="covers"></div>
 <h2 style="margin-top:34px">Follow The Money — Official Video</h2>
 <div class="yt"><iframe src="https://www.youtube.com/embed/cfvaKbILcZ8" title="Follow the money where does it go! — Mike May" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
@@ -62,7 +62,7 @@ footer{text-align:center;color:#999;padding:34px 18px 90px;line-height:1.7}
 <div id="lb"><img id="lbimg" alt=""><h3 id="lbt"></h3><p class="price">$15 per print · $15 per flash page</p>
 <a class="btn" id="lbsms" href="#">Text to buy this piece</a>
 <a class="btn ghost" href="#" onclick="document.getElementById('lb').style.display='none';return false">Close</a></div>
-<script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash1.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash2.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash3.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash4.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash5.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash6.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/covers.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash1.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash2.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash3.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash4.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash5.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash6.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash7.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/covers.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/hero.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/bg.js"></script>
 <script>
 if(window.HERO){const hv=document.getElementById('heroVid');hv.poster=HERO.p;hv.src=HERO.v;document.getElementById('hero').style.backgroundImage='url('+HERO.p+')';hv.play().catch(()=>{});}
@@ -82,6 +82,7 @@ cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if
  b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(c);};
  filters.appendChild(b);});
 render('All');
+const _a=FLASH.find(p=>p.t==='Angel Heart Flames Triptych');if(_a)document.getElementById('angelArt').src=_a.d;
 const cov=document.getElementById('covers');
 COVERS.forEach(c=>{const d=document.createElement('div');d.className='card';
  d.innerHTML='<img loading="lazy" alt="'+c.t+' cover"><div class="m"><b>'+c.t+'</b>'+(c.note?'<br>'+c.note:'')+'</div>';
