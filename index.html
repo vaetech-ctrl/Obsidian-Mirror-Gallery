@@ -5,7 +5,13 @@
 <meta name="description" content="Tattoo flash and prints $15 per print / $15 per flash page by Minister Michael 'Doc' May, Keeseville NY. Obsidian Records — Mike May. Honesty is our best policy.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#eee;font-family:Georgia,serif}
-header{padding:44px 20px 26px;text-align:center;background:radial-gradient(ellipse at top,#2a1220,#0a0a0c 70%)}
+header{position:relative;overflow:hidden;padding:64px 20px 44px;text-align:center;background:#0a0a0c;background-size:cover;background-position:center}
+#heroVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.55}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55),rgba(10,10,12,.35) 45%,rgba(10,10,12,.92));z-index:1}
+.hero-in{position:relative;z-index:2;text-shadow:0 2px 14px #000}
+section.bgsec{background-size:cover;background-position:center;border-radius:14px;margin-top:18px;margin-bottom:18px}
+.divider{height:84px;background-size:cover;background-position:center;opacity:.85;border-top:1px solid #3a0d14;border-bottom:1px solid #3a0d14}
+footer{background-size:cover;background-position:center}
 h1{margin:0;font-size:clamp(28px,7vw,52px);letter-spacing:2px;text-transform:uppercase}
 h1 span{color:#c9a227}.sub{color:#bbb;font-style:italic;margin:10px auto;max-width:620px;line-height:1.5}
 .price{font-size:clamp(20px,5vw,30px);color:#c9a227;font-weight:bold}
@@ -32,30 +38,36 @@ footer{text-align:center;color:#999;padding:34px 18px 90px;line-height:1.7}
 .callbar{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex}
 .callbar a{flex:1;text-align:center;padding:16px;color:#c9a227;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif}
 </style></head><body>
-<header>
+<header id="hero"><video id="heroVid" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hero-in">
 <h1>Obsidian <span>Mirror</span> Gallery</h1>
 <p class="sub">Tattoo flash &amp; prints by Minister Michael “Doc” May — 25+ years dermagraphic artist. Keeseville, New York.</p>
 <p class="price">$15 per print · $15 per flash page</p>
 <p class="sub">Buy 2 get 1 free · Signed 1-of-1 $150<br>Straight talk, no games. Honesty is our best policy.</p>
 <a class="btn" href="sms:+15185360877?&body=Hi%20Doc%2C%20I%20want%20to%20buy%20a%20print%20from%20Obsidian%20Mirror%20Gallery">Text to buy</a>
 <a class="btn ghost" href="tel:+15185360877">Call (518) 536-0877</a>
-</header>
-<section><h2>The Flash Wall</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
-<section><h2>Saga Vale Presents</h2><p class="sub">Saga Vale walks the wall and talks the discipline and medium behind the work. Tap a clip to play.</p><div class="clips" id="clips"></div></section>
-<section><h2>Obsidian Records — Mike May</h2>
+</div></header>
+<section class="bgsec" data-bg="split" data-ov=".90"><h2>The Flash Wall</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+<div class="divider" data-bg="scroll" data-ov=".45"></div>
+<section class="bgsec" data-bg="goldwave" data-ov=".90"><h2>Saga Vale Presents</h2><p class="sub">Saga Vale walks the wall and talks the discipline and medium behind the work. Tap a clip to play.</p><div class="clips" id="clips"></div></section>
+<div class="divider" data-bg="blackwave" data-ov=".45"></div>
+<section class="bgsec" data-bg="mirror" data-ov=".86"><h2>Obsidian Records — Mike May</h2>
 <p class="sub">Dark outlaw blues rap. Lead single: <b>Angel On My Back</b>.</p>
 <div class="covers" id="covers"></div>
 <h2 style="margin-top:34px">Follow The Money — Official Video</h2>
 <div class="yt"><iframe src="https://www.youtube.com/embed/cfvaKbILcZ8" title="Follow the money where does it go! — Mike May" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <p class="sub">More on YouTube: <a style="color:#c9a227" href="https://youtube.com/@UN_SPOKEN_TRUTHs">UNSPOKEN TRUTH's &amp; REVIEWS (@UN_SPOKEN_TRUTHs)</a></p>
 </section>
-<footer>Obsidian Mirror Gallery + Obsidian Records<br>Minister Michael “Doc” May · Keeseville, NY · <a style="color:#c9a227" href="tel:+15185360877">(518) 536-0877</a><br>Honesty is our best policy.</footer>
+<footer data-bg="bat" data-ov=".90">Obsidian Mirror Gallery + Obsidian Records<br>Minister Michael “Doc” May · Keeseville, NY · <a style="color:#c9a227" href="tel:+15185360877">(518) 536-0877</a><br>Honesty is our best policy.</footer>
 <div class="callbar"><a href="sms:+15185360877?&body=Hi%20Doc%2C%20I%20want%20to%20buy%20from%20Obsidian%20Mirror%20Gallery">Text to buy — $15</a><a href="tel:+15185360877">Call Doc</a></div>
 <div id="lb"><img id="lbimg" alt=""><h3 id="lbt"></h3><p class="price">$15 per print · $15 per flash page</p>
 <a class="btn" id="lbsms" href="#">Text to buy this piece</a>
 <a class="btn ghost" href="#" onclick="document.getElementById('lb').style.display='none';return false">Close</a></div>
 <script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash1.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash2.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash3.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash4.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/flash5.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/covers.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/hero.js"></script><script src="https://cdn.jsdelivr.net/gh/vaetech-ctrl/Obsidian-Mirror-Gallery@main/data/bg.js"></script>
 <script>
+if(window.HERO){const hv=document.getElementById('heroVid');hv.poster=HERO.p;hv.src=HERO.v;document.getElementById('hero').style.backgroundImage='url('+HERO.p+')';hv.play().catch(()=>{});}
+if(window.BG){document.body.style.backgroundImage='linear-gradient(rgba(10,10,12,.94),rgba(10,10,12,.94)),url('+BG.darkred+')';document.body.style.backgroundSize='cover';document.body.style.backgroundAttachment='fixed';
+document.querySelectorAll('[data-bg]').forEach(el=>{const ov=el.dataset.ov||'.9';el.style.backgroundImage='linear-gradient(rgba(10,10,12,'+ov+'),rgba(10,10,12,'+ov+')),url('+BG[el.dataset.bg]+')';});}
 const grid=document.getElementById('grid'),filters=document.getElementById('filters');
 const cats=['All',...new Set(FLASH.map(p=>p.c))];
 function render(cat){grid.innerHTML='';FLASH.filter(p=>cat==='All'||p.c===cat).forEach(p=>{
